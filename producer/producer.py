@@ -1,11 +1,13 @@
 import json
+import os
 import time
 import pandas as pd
 from kafka import KafkaProducer
 
-DATA_FILE = "data/yellow_tripdata_2024-01.parquet"
-TOPIC = "taxi-trips-valid"
-MAX_TRIPS = 100
+DATA_FILE = os.getenv("TAXI_DATA_FILE", "data/yellow_tripdata_2024-01.parquet")
+TOPIC = os.getenv("KAFKA_TOPIC", "taxi-trips-valid")
+BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
+MAX_TRIPS = int(os.getenv("MAX_TRIPS", "100"))
 
 columns = [
     "tpep_pickup_datetime",
@@ -58,7 +60,7 @@ if len(df) == 0:
     exit()
 
 producer = KafkaProducer(
-    bootstrap_servers="localhost:9092",
+    bootstrap_servers=BOOTSTRAP,
     key_serializer=lambda key: key.encode("utf-8"),
     value_serializer=lambda value: json.dumps(value).encode("utf-8")
 )

@@ -10,6 +10,7 @@ BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
 # 127.0.0.1 force la connexion vers le port publié par Docker sous Windows.
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017/")
 GROUP_ID = os.getenv("KAFKA_GROUP_ID", "binome1-mongodb-writer")
+MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "0"))
 
 print("Connexion à MongoDB...")
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
@@ -32,6 +33,8 @@ consumer = KafkaConsumer(
 
 print(f"Lecture du topic Kafka : {TOPIC}")
 
+processed = 0
+
 try:
     for message in consumer:
         trip = message.value
@@ -41,6 +44,10 @@ try:
             continue
         collection.replace_one({"trip_id": trip_id}, trip, upsert=True)
         print(f"Course enregistrée : {trip_id}")
+        processed += 1
+        if MAX_MESSAGES and processed >= MAX_MESSAGES:
+            print(f"Limite atteinte : {MAX_MESSAGES} message(s).")
+            break
 except KeyboardInterrupt:
     print("Arrêt demandé par l'utilisateur.")
 finally:

@@ -78,7 +78,23 @@ Résultat attendu : 100 courses Kafka et environ 10 100 documents au total.
 start visualization\carte_taxi.html
 ```
 
-## 8. Arrêter le consumer
+## 8. Lancer toute la pipeline avec l'orchestrateur local
+
+Après avoir démarré Kafka, MongoDB et PostGIS, une seule commande enchaîne toutes les étapes :
+
+```powershell
+& ".\.venv\Scripts\python.exe" orchestration\run_pipeline.py
+```
+
+Pour seulement afficher l'ordre des étapes :
+
+```powershell
+& ".\.venv\Scripts\python.exe" orchestration\run_pipeline.py --dry-run
+```
+
+Le workflow DolphinScheduler est défini dans `orchestration/dolphinscheduler_pipeline.py`. Il nécessite un Worker DolphinScheduler qui voit le projet et les conteneurs Docker.
+
+## 9. Arrêter le consumer
 
 Dans son terminal : `Ctrl + C`.
 

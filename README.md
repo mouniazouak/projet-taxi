@@ -40,4 +40,20 @@ python storage\\load_mongodb.py
 python visualization\\kepler_map.py
 ```
 
+## Orchestration complète
+
+Pour lancer toute la pipeline localement, après avoir démarré les trois conteneurs Docker :
+
+```powershell
+& ".\.venv\Scripts\python.exe" orchestration\run_pipeline.py
+```
+
+Le lanceur enchaîne les étapes zones, Sedona, PostGIS, MongoDB, Kafka et Kepler.gl. Il s'arrête dès qu'une étape échoue. Pour vérifier l'ordre sans exécuter les traitements :
+
+```powershell
+& ".\.venv\Scripts\python.exe" orchestration\run_pipeline.py --dry-run
+```
+
+Le workflow DolphinScheduler prêt à être soumis se trouve dans `orchestration/dolphinscheduler_pipeline.py`. Le Worker doit voir le projet dans `TAXI_PROJECT_DIR` et les services Docker dans son réseau.
+
 Résultats vérifiés : 10 000 courses traitées, stockage PostGIS et MongoDB chargés, et carte Kepler.gl générée.
