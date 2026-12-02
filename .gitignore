@@ -8,3 +8,4 @@ data/*
 visualization/carte_taxi.html
 *.log
 .ivy2.5.2/
+tools/

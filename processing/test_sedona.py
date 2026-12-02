@@ -1,3 +1,7 @@
+import os
+
+os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Djava.security.manager=allow")
+
 from sedona.spark import SedonaContext
 
 print("Démarrage de Sedona...")

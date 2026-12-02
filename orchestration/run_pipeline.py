@@ -50,6 +50,18 @@ def run_step(title: str, script: str, variables: dict[str, str], dry_run: bool) 
 
     environment = os.environ.copy()
     environment.update(variables)
+
+    # Spark utilise parfois un JAVA_HOME différent de `java` dans le PATH.
+    # On force Java 21 et l'outil Hadoop local si ces installations existent.
+    java_home = Path(r"C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot")
+    hadoop_home = ROOT / "tools" / "hadoop-3.4.0"
+    if java_home.exists():
+        environment["JAVA_HOME"] = str(java_home)
+        environment["PATH"] = f"{java_home / 'bin'};{environment['PATH']}"
+    if (hadoop_home / "bin" / "winutils.exe").exists():
+        environment["HADOOP_HOME"] = str(hadoop_home)
+        environment["PATH"] = f"{hadoop_home / 'bin'};{environment['PATH']}"
+
     subprocess.run(command, cwd=ROOT, env=environment, check=True)
 
 

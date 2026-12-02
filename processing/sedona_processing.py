@@ -1,3 +1,7 @@
+import os
+
+os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Djava.security.manager=allow")
+
 import geopandas as gpd
 
 from pyspark.sql.functions import col, expr
