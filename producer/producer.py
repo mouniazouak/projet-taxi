@@ -6,7 +6,7 @@ from kafka import KafkaProducer
 
 DATA_FILE = os.getenv("TAXI_DATA_FILE", "data/yellow_tripdata_2024-01.parquet")
 TOPIC = os.getenv("KAFKA_TOPIC", "taxi-trips-valid")
-BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
+BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
 MAX_TRIPS = int(os.getenv("MAX_TRIPS", "100"))
 
 columns = [

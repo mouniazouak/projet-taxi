@@ -11,8 +11,8 @@ df = pd.read_parquet(INPUT_FILE)
 print(f"Nombre de lignes : {len(df)}")
 
 connection = psycopg2.connect(
-    host="localhost",
-    port=5433,
+    host="postgis-taxi",
+    port=5432,
     database="taxi_db",
     user="taxi_user",
     password="taxi_password"

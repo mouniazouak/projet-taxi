@@ -23,7 +23,7 @@ df["passenger_count"] = df["passenger_count"].fillna(0).astype(int)
 df = df.where(pd.notnull(df), None)
 documents = df.to_dict("records")
 
-client = MongoClient("mongodb://localhost:27017/")
+client = MongoClient("mongodb://mongodb-taxi:27017/")
 
 db = client["taxi_db"]
 collection = db["taxi_trips"]

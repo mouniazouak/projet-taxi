@@ -1,5 +1,10 @@
 import os
 
+# DolphinScheduler worker uses Java 8 by default; Sedona with Spark 4.1 needs Java 17.
+if os.path.isdir("/usr/lib/jvm/java-17-openjdk-amd64"):
+    os.environ["JAVA_HOME"] = "/usr/lib/jvm/java-17-openjdk-amd64"
+    os.environ["PATH"] = os.environ["JAVA_HOME"] + "/bin:" + os.environ.get("PATH", "")
+
 os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Djava.security.manager=allow")
 
 import geopandas as gpd
