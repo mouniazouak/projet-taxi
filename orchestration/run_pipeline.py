@@ -14,6 +14,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PIPELINE_LIMIT = os.getenv("PIPELINE_LIMIT", "988208")
 
 
 STEPS = [
@@ -25,19 +26,21 @@ STEPS = [
     (
         "Production Kafka",
         ["producer/producer.py"],
-        {"MAX_TRIPS": "100", "KAFKA_TOPIC": "taxi-trips-valid"},
+        {"MAX_TRIPS": PIPELINE_LIMIT, "KAFKA_TOPIC": "taxi-trips-valid"},
     ),
     (
         "Consommation Kafka vers MongoDB",
         ["consumer/consumer_mongodb.py"],
         {
-            "MAX_MESSAGES": "100",
+            "MAX_MESSAGES": PIPELINE_LIMIT,
+            "MAX_PROCESSING_ROWS": PIPELINE_LIMIT,
             "KAFKA_TOPIC": "taxi-trips-valid",
             "KAFKA_GROUP_ID": "binome1-orchestrated",
             "MONGO_URI": "mongodb://127.0.0.1:27017/",
         },
     ),
     ("Génération de la carte Kepler.gl", ["visualization/kepler_map.py"], {}),
+    ("Génération des indicateurs historiques", ["processing/generate_analytics.py"], {}),
 ]
 
 

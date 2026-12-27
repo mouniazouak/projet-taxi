@@ -16,6 +16,8 @@ from sedona.spark import SedonaContext
 TRIPS_FILE = "data/yellow_tripdata_2024-01.parquet"
 ZONES_FILE = "data/taxi_zones/taxi_zones/taxi_zones.shp"
 OUTPUT_FILE = "data/processed_trips"
+# Environ un tiers du dataset ; mettre MAX_PROCESSING_ROWS=0 pour tout traiter.
+MAX_PROCESSING_ROWS = int(os.getenv("MAX_PROCESSING_ROWS", "988208"))
 
 
 print("Démarrage de Sedona...")
@@ -51,8 +53,10 @@ trips = (
     .filter(col("trip_distance") > 0)
     .filter(col("fare_amount") >= 0)
     .filter(col("passenger_count").between(1, 8))
-    .limit(10000)
 )
+
+if MAX_PROCESSING_ROWS > 0:
+    trips = trips.limit(MAX_PROCESSING_ROWS)
 
 print("Lecture des zones géographiques...")
 

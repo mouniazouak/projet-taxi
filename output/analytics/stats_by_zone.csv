@@ -1,0 +1,111 @@
+PULocationID,pickup_zone,pickup_borough,trip_count
+4,Alphabet City,Manhattan,39
+7,Astoria,Queens,3
+12,Battery Park,Manhattan,3
+13,Battery Park City,Manhattan,24
+14,Bay Ridge,Brooklyn,2
+17,Bedford,Brooklyn,1
+18,Bedford Park,Bronx,1
+20,Belmont,Bronx,1
+24,Bloomingdale,Manhattan,27
+25,Boerum Hill,Brooklyn,5
+33,Brooklyn Heights,Brooklyn,5
+36,Bushwick North,Brooklyn,2
+39,Canarsie,Brooklyn,1
+40,Carroll Gardens,Brooklyn,3
+41,Central Harlem,Manhattan,39
+42,Central Harlem North,Manhattan,6
+43,Central Park,Manhattan,215
+45,Chinatown,Manhattan,13
+47,Claremont/Bathgate,Bronx,1
+48,Clinton East,Manhattan,239
+49,Clinton Hill,Brooklyn,1
+50,Clinton West,Manhattan,130
+52,Cobble Hill,Brooklyn,1
+61,Crown Heights North,Brooklyn,1
+63,Cypress Hills,Brooklyn,1
+65,Downtown Brooklyn/MetroTech,Brooklyn,6
+66,DUMBO/Vinegar Hill,Brooklyn,9
+68,East Chelsea,Manhattan,288
+70,East Elmhurst,Queens,13
+74,East Harlem North,Manhattan,23
+75,East Harlem South,Manhattan,41
+78,East Tremont,Bronx,2
+79,East Village,Manhattan,565
+80,East Williamsburg,Brooklyn,7
+82,Elmhurst,Queens,2
+87,Financial District North,Manhattan,69
+88,Financial District South,Manhattan,34
+90,Flatiron,Manhattan,239
+93,Flushing Meadows-Corona Park,Queens,1
+97,Fort Greene,Brooklyn,8
+100,Garment District,Manhattan,18
+106,Gowanus,Brooklyn,1
+107,Gramercy,Manhattan,352
+112,Greenpoint,Brooklyn,8
+113,Greenwich Village North,Manhattan,126
+114,Greenwich Village South,Manhattan,244
+116,Hamilton Heights,Manhattan,13
+125,Hudson Sq,Manhattan,60
+127,Inwood,Manhattan,3
+131,Jamaica Estates,Queens,1
+132,JFK Airport,Queens,188
+136,Kingsbridge Heights,Bronx,1
+137,Kips Bay,Manhattan,152
+138,LaGuardia Airport,Queens,61
+140,Lenox Hill East,Manhattan,129
+141,Lenox Hill West,Manhattan,320
+142,Lincoln Square East,Manhattan,428
+143,Lincoln Square West,Manhattan,109
+144,Little Italy/NoLiTa,Manhattan,122
+145,Long Island City/Hunters Point,Queens,8
+146,Long Island City/Queens Plaza,Queens,4
+148,Lower East Side,Manhattan,257
+151,Manhattan Valley,Manhattan,87
+152,Manhattanville,Manhattan,6
+158,Meatpacking/West Village West,Manhattan,124
+159,Melrose South,Bronx,1
+161,Midtown Center,Manhattan,363
+162,Midtown East,Manhattan,232
+163,Midtown North,Manhattan,219
+164,Midtown South,Manhattan,285
+166,Morningside Heights,Manhattan,40
+168,Mott Haven/Port Morris,Bronx,1
+169,Mount Hope,Bronx,1
+170,Murray Hill,Manhattan,357
+179,Old Astoria,Queens,2
+181,Park Slope,Brooklyn,3
+186,Penn Station/Madison Sq West,Manhattan,172
+189,Prospect Heights,Brooklyn,1
+190,Prospect Park,Brooklyn,2
+194,Randalls Island,Manhattan,1
+198,Ridgewood,Queens,1
+209,Seaport,Manhattan,40
+211,SoHo,Manhattan,97
+215,South Jamaica,Queens,2
+216,South Ozone Park,Queens,2
+223,Steinway,Queens,1
+224,Stuy Town/Peter Cooper Village,Manhattan,33
+226,Sunnyside,Queens,4
+229,Sutton Place/Turtle Bay North,Manhattan,265
+231,TriBeCa/Civic Center,Manhattan,183
+232,Two Bridges/Seward Park,Manhattan,48
+233,UN/Turtle Bay South,Manhattan,86
+234,Union Sq,Manhattan,312
+236,Upper East Side North,Manhattan,236
+237,Upper East Side South,Manhattan,426
+238,Upper West Side North,Manhattan,231
+239,Upper West Side South,Manhattan,365
+242,Van Nest/Morris Park,Bronx,1
+243,Washington Heights North,Manhattan,4
+244,Washington Heights South,Manhattan,12
+246,West Chelsea/Hudson Yards,Manhattan,204
+249,West Village,Manhattan,314
+255,Williamsburg (North Side),Brooklyn,15
+256,Williamsburg (South Side),Brooklyn,14
+260,Woodside,Queens,5
+261,World Trade Center,Manhattan,39
+262,Yorkville East,Manhattan,86
+263,Yorkville West,Manhattan,377
+264,,,20
+265,,,4

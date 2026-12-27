@@ -6,10 +6,13 @@ from pymongo import MongoClient
 
 
 TOPIC = os.getenv("KAFKA_TOPIC", "taxi-trips-valid")
-BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://mongodb-taxi:27017/")
+DEFAULT_KAFKA = "kafka:9092" if os.path.isdir("/opt/projet_taxi_binome1") else "localhost:9092"
+BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", DEFAULT_KAFKA)
+DEFAULT_MONGO = "mongodb://mongodb-taxi:27017/" if os.path.isdir("/opt/projet_taxi_binome1") else "mongodb://127.0.0.1:27017/"
+MONGO_URI = os.getenv("MONGO_URI", DEFAULT_MONGO)
 GROUP_ID = os.getenv("KAFKA_GROUP_ID", "binome1-mongodb-writer")
-MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "100"))
+# Environ un tiers du dataset ; mettre MAX_MESSAGES=0 pour tout consommer.
+MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "988208"))
 
 print("Connexion à MongoDB...")
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)

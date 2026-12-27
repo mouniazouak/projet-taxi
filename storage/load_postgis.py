@@ -1,5 +1,6 @@
 import pandas as pd
 import psycopg2
+import os
 from psycopg2.extras import execute_values
 
 INPUT_FILE = "data/processed_trips.parquet"
@@ -11,8 +12,8 @@ df = pd.read_parquet(INPUT_FILE)
 print(f"Nombre de lignes : {len(df)}")
 
 connection = psycopg2.connect(
-    host="postgis-taxi",
-    port=5432,
+    host=os.getenv("POSTGIS_HOST", "postgis-taxi" if os.path.isdir("/opt/projet_taxi_binome1") else "localhost"),
+    port=int(os.getenv("POSTGIS_PORT", "5432" if os.path.isdir("/opt/projet_taxi_binome1") else "5433")),
     database="taxi_db",
     user="taxi_user",
     password="taxi_password"

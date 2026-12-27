@@ -6,8 +6,11 @@ from kafka import KafkaProducer
 
 DATA_FILE = os.getenv("TAXI_DATA_FILE", "data/yellow_tripdata_2024-01.parquet")
 TOPIC = os.getenv("KAFKA_TOPIC", "taxi-trips-valid")
-BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
-MAX_TRIPS = int(os.getenv("MAX_TRIPS", "100"))
+DEFAULT_KAFKA = "kafka:9092" if os.path.isdir("/opt/projet_taxi_binome1") else "localhost:9092"
+BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", DEFAULT_KAFKA)
+# Environ un tiers du dataset ; mettre MAX_TRIPS=0 pour tout envoyer.
+MAX_TRIPS = int(os.getenv("MAX_TRIPS", "988208"))
+STREAM_DELAY = float(os.getenv("STREAM_DELAY", "0.2"))
 
 columns = [
     "tpep_pickup_datetime",
@@ -51,7 +54,8 @@ df = df[
 ]
 
 df = df.sort_values("tpep_pickup_datetime")
-df = df.head(MAX_TRIPS)
+if MAX_TRIPS > 0:
+    df = df.head(MAX_TRIPS)
 
 print(f"Lignes valides : {len(df)}")
 
@@ -90,7 +94,8 @@ for number, (_, row) in enumerate(df.iterrows(), start=1):
     )
 
     print(f"Trajet envoyé : {message['trip_id']}")
-    time.sleep(0.2)
+    if STREAM_DELAY > 0:
+        time.sleep(STREAM_DELAY)
 
 producer.flush()
 producer.close()

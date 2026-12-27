@@ -14,6 +14,8 @@ from pydolphinscheduler.tasks.shell import Shell
 
 PROJECT_DIR = os.getenv("TAXI_PROJECT_DIR", "/opt/projet-taxi")
 PYTHON = os.getenv("TAXI_PYTHON", "python3")
+# Environ un tiers du dataset NYC TLC utilisé dans le projet.
+PIPELINE_LIMIT = os.getenv("PIPELINE_LIMIT", "988208")
 
 
 def command(script: str, extra: str = "") -> str:
@@ -54,7 +56,7 @@ with Workflow(
         name="produce_kafka_trips",
         command=command_with_env(
             "producer/producer.py",
-            {"MAX_TRIPS": "100", "KAFKA_TOPIC": "taxi-trips-valid"},
+            {"MAX_TRIPS": PIPELINE_LIMIT, "KAFKA_TOPIC": "taxi-trips-valid"},
         ),
     )
     consume_mongodb = Shell(
@@ -62,7 +64,8 @@ with Workflow(
         command=command_with_env(
             "consumer/consumer_mongodb.py",
             {
-                "MAX_MESSAGES": "100",
+                "MAX_MESSAGES": PIPELINE_LIMIT,
+                "MAX_PROCESSING_ROWS": PIPELINE_LIMIT,
                 "KAFKA_TOPIC": "taxi-trips-valid",
                 "KAFKA_GROUP_ID": "binome1-dolphinscheduler",
                 "MONGO_URI": "mongodb://mongodb-taxi:27017/",
@@ -73,9 +76,13 @@ with Workflow(
         name="generate_kepler_map",
         command=command("visualization/kepler_map.py"),
     )
+    generate_analytics = Shell(
+        name="generate_historical_analytics",
+        command=command("processing/generate_analytics.py"),
+    )
 
     read_zones >> test_sedona >> process_sedona >> load_postgis >> load_mongodb
-    load_mongodb >> produce_kafka >> consume_mongodb >> generate_map
+    load_mongodb >> produce_kafka >> consume_mongodb >> generate_map >> generate_analytics
 
 
 if __name__ == "__main__":

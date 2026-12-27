@@ -8,3 +8,4 @@ psycopg2-binary
 keplergl
 apache-sedona[spark]
 pydolphinscheduler
+matplotlib
