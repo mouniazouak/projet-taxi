@@ -41,6 +41,7 @@ STEPS = [
     ),
     ("Génération de la carte Kepler.gl", ["visualization/kepler_map.py"], {}),
     ("Génération des indicateurs historiques", ["processing/generate_analytics.py"], {}),
+    ("Vérification PostGIS/MongoDB", ["quality/verify_storage.py"], {}),
 ]
 
 

@@ -9,3 +9,4 @@ keplergl
 apache-sedona[spark]
 pydolphinscheduler
 matplotlib
+streamlit

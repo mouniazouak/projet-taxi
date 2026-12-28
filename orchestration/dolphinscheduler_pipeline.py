@@ -80,9 +80,13 @@ with Workflow(
         name="generate_historical_analytics",
         command=command("processing/generate_analytics.py"),
     )
+    verify_storage = Shell(
+        name="verify_storage_consistency",
+        command=command("quality/verify_storage.py"),
+    )
 
     read_zones >> test_sedona >> process_sedona >> load_postgis >> load_mongodb
-    load_mongodb >> produce_kafka >> consume_mongodb >> generate_map >> generate_analytics
+    load_mongodb >> produce_kafka >> consume_mongodb >> generate_map >> generate_analytics >> verify_storage
 
 
 if __name__ == "__main__":

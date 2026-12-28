@@ -56,4 +56,26 @@ Le lanceur enchaîne les étapes zones, Sedona, PostGIS, MongoDB, Kafka et Keple
 
 Le workflow DolphinScheduler prêt à être soumis se trouve dans `orchestration/dolphinscheduler_pipeline.py`. Le Worker doit voir le projet dans `TAXI_PROJECT_DIR` et les services Docker dans son réseau.
 
+## Analyses, qualité et dashboard
+
+Les indicateurs historiques sont générés dans `output/analytics` :
+
+```powershell
+& ".\.venv\Scripts\python.exe" processing\generate_analytics.py
+```
+
+Pour vérifier que PostGIS et MongoDB contiennent le même nombre de courses :
+
+```powershell
+& ".\.venv\Scripts\python.exe" quality\verify_storage.py
+```
+
+Pour ouvrir le dashboard Streamlit :
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m streamlit run dashboard\app.py
+```
+
+Puis ouvrez `http://localhost:8501`.
+
 Résultats vérifiés : 10 000 courses traitées, stockage PostGIS et MongoDB chargés, et carte Kepler.gl générée.
