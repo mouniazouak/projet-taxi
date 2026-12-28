@@ -6,6 +6,7 @@ __pycache__/
 data/*
 !data/.gitkeep
 visualization/carte_taxi.html
+output/quality/
 *.log
 .ivy2.5.2/
 tools/
