@@ -56,6 +56,18 @@ Le lanceur enchaîne les étapes zones, Sedona, PostGIS, MongoDB, Kafka et Keple
 
 Le workflow DolphinScheduler prêt à être soumis se trouve dans `orchestration/dolphinscheduler_pipeline.py`. Le Worker doit voir le projet dans `TAXI_PROJECT_DIR` et les services Docker dans son réseau.
 
+## API FastAPI
+
+L'API expose l'état de la pipeline, les manifests de lots, le contrôle des stockages et les fichiers d'analyse :
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m uvicorn api.app:app --host 127.0.0.1 --port 8000
+```
+
+Puis ouvrez `http://127.0.0.1:8000/docs` pour voir l'interface Swagger.
+
+Endpoints principaux : `/health`, `/pipeline/status`, `/pipeline/batches`, `/quality/storage` et `/analytics/files`.
+
 ## Analyses, qualité et dashboard
 
 Les indicateurs historiques sont générés dans `output/analytics` :
@@ -79,3 +91,5 @@ Pour ouvrir le dashboard Streamlit :
 Puis ouvrez `http://localhost:8501`.
 
 Résultats vérifiés : 10 000 courses traitées, stockage PostGIS et MongoDB chargés, et carte Kepler.gl générée.
+
+La donnée de référence utilisée dans ce projet est `yellow_tripdata_2024-01.parquet` (janvier 2024). La limite d'exécution courante est de 200 000 trajets, configurable avec `MAX_TRIPS`.

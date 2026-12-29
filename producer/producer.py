@@ -9,7 +9,7 @@ TOPIC = os.getenv("KAFKA_TOPIC", "taxi-trips-valid")
 DEFAULT_KAFKA = "kafka:9092" if os.path.isdir("/opt/projet_taxi_binome1") else "localhost:9092"
 BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", DEFAULT_KAFKA)
 # Environ un tiers du dataset ; mettre MAX_TRIPS=0 pour tout envoyer.
-MAX_TRIPS = int(os.getenv("MAX_TRIPS", "988208"))
+MAX_TRIPS = int(os.getenv("MAX_TRIPS", "200000"))
 STREAM_DELAY = float(os.getenv("STREAM_DELAY", "0.2"))
 
 columns = [

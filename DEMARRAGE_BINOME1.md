@@ -55,7 +55,7 @@ Dans le terminal 2, lancer le producer :
 & ".\.venv\Scripts\python.exe" producer\producer.py
 ```
 
-Le producer envoie 100 courses dans `taxi-trips-valid` et le consumer les enregistre dans MongoDB.
+Le producer envoie jusqu'à 200 000 courses dans `taxi-trips-valid` et le consumer les enregistre dans MongoDB. La limite est configurable avec `MAX_TRIPS`.
 
 ## 6. Vérifier MongoDB
 
@@ -69,7 +69,7 @@ Pour compter uniquement les courses Kafka :
 & ".\.venv\Scripts\python.exe" -c "from pymongo import MongoClient; c=MongoClient('mongodb://127.0.0.1:27017/'); col=c['taxi_db']['taxi_trips']; print(sum(1 for d in col.find({}, {'trip_id':1}) if d.get('trip_id','').startswith('TLC_')))"
 ```
 
-Résultat attendu : 100 courses Kafka et environ 10 100 documents au total.
+Le nombre exact dépend de l'exécution ; avec la configuration actuelle, la limite Kafka est de 200 000 courses.
 
 ## 7. Générer la carte
 

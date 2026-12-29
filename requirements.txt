@@ -10,3 +10,5 @@ apache-sedona[spark]
 pydolphinscheduler
 matplotlib
 streamlit
+fastapi
+uvicorn[standard]
