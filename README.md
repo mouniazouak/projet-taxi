@@ -12,6 +12,24 @@ NYC TLC Parquet -> Python Producer -> Kafka -> Consumer -> MongoDB
 
 Le fichier NYC TLC est historique. Kafka permet de simuler un flux temps réel en envoyant les courses progressivement.
 
+La validation Kafka peut utiliser trois topics sans supprimer le topic historique :
+
+```text
+taxi-trips-raw -> consumer/kafka_validator.py -> taxi-trips-valid
+                                             -> taxi-trips-dlq
+```
+
+Pour activer ce mode, envoyez le producteur vers `taxi-trips-raw`, puis lancez le validateur avant le consommateur MongoDB :
+
+```powershell
+$env:KAFKA_TOPIC="taxi-trips-raw"
+& ".\.venv\Scripts\python.exe" producer\producer.py
+& ".\.venv\Scripts\python.exe" consumer\kafka_validator.py
+& ".\.venv\Scripts\python.exe" consumer\consumer_mongodb.py
+```
+
+Le mode existant avec `taxi-trips-valid` reste disponible.
+
 ## Installation
 
 ```cmd

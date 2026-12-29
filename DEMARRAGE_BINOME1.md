@@ -42,6 +42,8 @@ Le résultat est créé dans `data/processed_trips.parquet`.
 
 ## 5. Simuler le temps réel avec Kafka
 
+La validation Kafka complète utilise les topics `taxi-trips-raw`, `taxi-trips-valid` et `taxi-trips-dlq`. Le topic `taxi-trips-valid` reste le topic historique utilisé par le projet.
+
 Dans le terminal 1, lancer le consumer MongoDB :
 
 ```powershell
