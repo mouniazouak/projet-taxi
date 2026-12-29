@@ -18,6 +18,8 @@ print("Connexion à MongoDB...")
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
 client.admin.command("ping")
 collection = client["taxi_db"]["taxi_trips"]
+batch_links = client["taxi_db"]["taxi_batch_trip_links"]
+batch_links.create_index([("batch_id", 1), ("trip_id", 1)], unique=True)
 collection.create_index(
     "trip_id",
     unique=True,
@@ -45,6 +47,13 @@ try:
             print("Message ignoré : trip_id absent")
             continue
         collection.replace_one({"trip_id": trip_id}, trip, upsert=True)
+        batch_id = trip.get("batch_id")
+        if batch_id:
+            batch_links.update_one(
+                {"batch_id": batch_id, "trip_id": trip_id},
+                {"$set": {"batch_id": batch_id, "trip_id": trip_id}},
+                upsert=True,
+            )
         print(f"Course enregistrée : {trip_id}")
         processed += 1
         if MAX_MESSAGES and processed >= MAX_MESSAGES:

@@ -1,6 +1,7 @@
 import pandas as pd
 import os
-from pymongo import MongoClient
+from datetime import datetime, timezone
+from pymongo import MongoClient, UpdateOne
 
 print("Lecture du fichier traité...")
 
@@ -23,15 +24,29 @@ df["passenger_count"] = df["passenger_count"].fillna(0).astype(int)
 
 df = df.where(pd.notnull(df), None)
 documents = df.to_dict("records")
+batch_id = os.getenv("BATCH_ID", datetime.now(timezone.utc).strftime("batch_%Y%m%dT%H%M%SZ"))
+for document in documents:
+    document["batch_id"] = batch_id
 
 default_mongo = "mongodb://mongodb-taxi:27017/" if os.path.isdir("/opt/projet_taxi_binome1") else "mongodb://127.0.0.1:27017/"
 client = MongoClient(os.getenv("MONGO_URI", default_mongo))
 
 db = client["taxi_db"]
 collection = db["taxi_trips"]
+batch_links = db["taxi_batch_trip_links"]
 
 collection.delete_many({})
 collection.insert_many(documents)
+
+batch_links.create_index([("batch_id", 1), ("trip_id", 1)], unique=True)
+batch_links.bulk_write([
+    UpdateOne(
+        {"batch_id": batch_id, "trip_id": document["trip_id"]},
+        {"$set": {"batch_id": batch_id, "trip_id": document["trip_id"]}},
+        upsert=True,
+    )
+    for document in documents
+])
 
 collection.create_index("PULocationID")
 collection.create_index("pickup_borough")

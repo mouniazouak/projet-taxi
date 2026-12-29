@@ -1,6 +1,7 @@
 import json
 import os
 import time
+from datetime import datetime, timezone
 import pandas as pd
 from kafka import KafkaProducer
 
@@ -11,6 +12,7 @@ BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", DEFAULT_KAFKA)
 # Environ un tiers du dataset ; mettre MAX_TRIPS=0 pour tout envoyer.
 MAX_TRIPS = int(os.getenv("MAX_TRIPS", "200000"))
 STREAM_DELAY = float(os.getenv("STREAM_DELAY", "0.2"))
+BATCH_ID = os.getenv("BATCH_ID", datetime.now(timezone.utc).strftime("batch_%Y%m%dT%H%M%SZ"))
 
 columns = [
     "tpep_pickup_datetime",
@@ -73,6 +75,8 @@ for number, (_, row) in enumerate(df.iterrows(), start=1):
 
     message = {
         "trip_id": f"TLC_{number:06d}",
+        "batch_id": BATCH_ID,
+        "event_timestamp": datetime.now(timezone.utc).isoformat(),
         "pickup_datetime": row["tpep_pickup_datetime"].isoformat(),
         "dropoff_datetime": row["tpep_dropoff_datetime"].isoformat(),
         "pickup_zone_id": int(row["PULocationID"]),

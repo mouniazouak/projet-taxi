@@ -23,7 +23,7 @@ MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "200000"))
 
 def validate(trip: dict) -> tuple[bool, str]:
     required = (
-        "trip_id", "pickup_datetime", "dropoff_datetime", "pickup_zone_id",
+        "trip_id", "batch_id", "event_timestamp", "pickup_datetime", "dropoff_datetime", "pickup_zone_id",
         "dropoff_zone_id", "trip_distance_km", "fare_amount", "passenger_count",
     )
     missing = [field for field in required if field not in trip or trip[field] in (None, "")]
