@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 
 from kafka import KafkaConsumer
 from pymongo import MongoClient
@@ -13,6 +14,10 @@ MONGO_URI = os.getenv("MONGO_URI", DEFAULT_MONGO)
 GROUP_ID = os.getenv("KAFKA_GROUP_ID", "binome1-mongodb-writer")
 # Environ un tiers du dataset ; mettre MAX_MESSAGES=0 pour tout consommer.
 MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "988208"))
+BATCH_FILE = Path("output/current_batch_id.txt")
+EXPECTED_BATCH_ID = os.getenv("BATCH_ID")
+if not EXPECTED_BATCH_ID and BATCH_FILE.exists():
+    EXPECTED_BATCH_ID = BATCH_FILE.read_text(encoding="utf-8").strip()
 
 print("Connexion à MongoDB...")
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
@@ -36,6 +41,8 @@ consumer = KafkaConsumer(
 )
 
 print(f"Lecture du topic Kafka : {TOPIC}")
+if EXPECTED_BATCH_ID:
+    print(f"Filtre batch actif : {EXPECTED_BATCH_ID}")
 
 processed = 0
 
@@ -45,6 +52,8 @@ try:
         trip_id = trip.get("trip_id")
         if not trip_id:
             print("Message ignoré : trip_id absent")
+            continue
+        if EXPECTED_BATCH_ID and trip.get("batch_id") != EXPECTED_BATCH_ID:
             continue
         collection.replace_one({"trip_id": trip_id}, trip, upsert=True)
         batch_id = trip.get("batch_id")

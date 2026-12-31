@@ -13,6 +13,10 @@ BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", DEFAULT_KAFKA)
 MAX_TRIPS = int(os.getenv("MAX_TRIPS", "200000"))
 STREAM_DELAY = float(os.getenv("STREAM_DELAY", "0.2"))
 BATCH_ID = os.getenv("BATCH_ID", datetime.now(timezone.utc).strftime("batch_%Y%m%dT%H%M%SZ"))
+batch_file = os.path.join(os.path.dirname(DATA_FILE), "..", "output", "current_batch_id.txt")
+os.makedirs(os.path.dirname(batch_file), exist_ok=True)
+with open(batch_file, "w", encoding="utf-8") as handle:
+    handle.write(BATCH_ID)
 
 columns = [
     "tpep_pickup_datetime",
