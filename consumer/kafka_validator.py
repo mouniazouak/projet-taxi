@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from datetime import datetime
 
 from kafka import KafkaConsumer, KafkaProducer
@@ -19,6 +20,10 @@ VALID_TOPIC = os.getenv("KAFKA_VALID_TOPIC", "taxi-trips-valid")
 DLQ_TOPIC = os.getenv("KAFKA_DLQ_TOPIC", "taxi-trips-dlq")
 GROUP_ID = os.getenv("KAFKA_GROUP_ID", "binome1-kafka-validator")
 MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "200000"))
+BATCH_FILE = Path("output/current_batch_id.txt")
+EXPECTED_BATCH_ID = os.getenv("BATCH_ID")
+if not EXPECTED_BATCH_ID and BATCH_FILE.exists():
+    EXPECTED_BATCH_ID = BATCH_FILE.read_text(encoding="utf-8").strip()
 
 
 def validate(trip: dict) -> tuple[bool, str]:
@@ -62,6 +67,8 @@ producer = KafkaProducer(
 )
 
 print(f"Validation Kafka : {RAW_TOPIC} -> {VALID_TOPIC} / {DLQ_TOPIC}")
+if EXPECTED_BATCH_ID:
+    print(f"Filtre batch actif : {EXPECTED_BATCH_ID}")
 processed = 0
 valid_count = 0
 invalid_count = 0
@@ -69,6 +76,8 @@ invalid_count = 0
 try:
     for message in consumer:
         trip = message.value
+        if EXPECTED_BATCH_ID and trip.get("batch_id") != EXPECTED_BATCH_ID:
+            continue
         ok, reason = validate(trip)
         if ok:
             producer.send(VALID_TOPIC, key=str(trip["trip_id"]), value=trip)
